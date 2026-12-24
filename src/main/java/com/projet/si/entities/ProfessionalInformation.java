@@ -1,5 +1,6 @@
 package com.projet.si.entities;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -18,5 +19,6 @@ public class ProfessionalInformation {
     private Double annualNetSalary;
 
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "professionalInformation")
+    @JsonManagedReference
     private List<Contract> contracts;
 }

@@ -29,16 +29,17 @@ public class UserService {
     }
 
     public User updateUser(Long id, User userDetails) {
-        return userRepository.findById(id).map(user -> {
-            user.setName(userDetails.getName());
-            user.setUsageName(userDetails.getUsageName());
-            user.setFirstNames(userDetails.getFirstNames());
-            // Ajoutez d'autres champs à mettre à jour
-            return userRepository.save(user);
-        }).orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        if (!userRepository.existsById(id)) {
+            throw new UserNotFoundException(id);
+        }
+        userDetails.setId(id);
+        return userRepository.save(userDetails);
     }
 
     public void deleteUser(Long id) {
+        if (!userRepository.existsById(id)) {
+            throw new UserNotFoundException(id);
+        }
         userRepository.deleteById(id);
     }
 }
