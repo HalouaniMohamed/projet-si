@@ -1,8 +1,11 @@
 FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /src
+# The libraries change less often than the code. In their own layer, Docker downloads them only when pom.xml changes.
 COPY pom.xml .
+RUN mvn -B dependency:go-offline
 COPY src ./src
-RUN mvn -B clean package
+# The tests start a MySQL container, which is not possible inside a build. CI runs them before this step.
+RUN mvn -B package -DskipTests
 
 FROM eclipse-temurin:17-jre
 WORKDIR /app
