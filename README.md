@@ -89,3 +89,7 @@ db/migration The SQL that creates the tables (Flyway)
 
 - There is one shared account, no roles, and no HTTPS. The IBAN and the health data are not encrypted in the database. Do not store real personal data.
 - If two people change the same record at the same time, the last one wins.
+
+## Credits
+
+Reworked in December 2026 with the help of Claude. The commits show it.
