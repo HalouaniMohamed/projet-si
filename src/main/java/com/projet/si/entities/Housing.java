@@ -1,16 +1,22 @@
 package com.projet.si.entities;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+import java.math.BigDecimal;
+
+@Getter
+@Setter
 @Entity
 public class Housing {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Setter(AccessLevel.NONE) // only the database chooses the id
     private Long id;
 
     private String housingType;
-    private Double monthlyRent;
-    private Double livingArea;
+    private BigDecimal monthlyRent;
+    private BigDecimal livingArea;
 }

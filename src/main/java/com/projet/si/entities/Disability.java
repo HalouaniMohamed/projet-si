@@ -1,16 +1,22 @@
 package com.projet.si.entities;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+import java.math.BigDecimal;
+
+@Getter
+@Setter
 @Entity
 public class Disability {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Setter(AccessLevel.NONE) // only the database chooses the id
     private Long id;
 
-    private Double disabilityRate;
+    private BigDecimal disabilityRate;
     private String guardianName;
     private String guardianFirstName;
     private String guardianAddress;

@@ -1,18 +1,24 @@
 package com.projet.si.entities;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+import java.math.BigDecimal;
+
+@Getter
+@Setter
 @Entity
 public class FinancialResources {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Setter(AccessLevel.NONE) // only the database chooses the id
     private Long id;
 
-    private Double taxableAnnualIncome;
-    private Double familyAllowance;
-    private Double rsa;
-    private Double apl;
-    private Double aah;
+    private BigDecimal taxableAnnualIncome;
+    private BigDecimal familyAllowance;
+    private BigDecimal rsa;
+    private BigDecimal apl;
+    private BigDecimal aah;
 }

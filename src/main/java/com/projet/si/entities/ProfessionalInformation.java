@@ -1,24 +1,29 @@
 package com.projet.si.entities;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.Setter;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
-@Data
+@Getter
+@Setter
 @Entity
 public class ProfessionalInformation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Setter(AccessLevel.NONE) // only the database chooses the id
     private Long id;
 
     private String professionalStatus;
     private String socioProfessionalCategory;
-    private Double monthlyIncome;
-    private Double annualNetSalary;
+    private BigDecimal monthlyIncome;
+    private BigDecimal annualNetSalary;
 
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "professionalInformation")
-    @JsonManagedReference
-    private List<Contract> contracts;
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "professional_information_id", nullable = false)
+    private List<Contract> contracts = new ArrayList<>();
 }
